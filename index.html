@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Корзина на месяц</title>
+<meta name="claude:search" content="Лендинг для выбора месячной продуктовой корзины под план питания: три бюджета, итог за месяц и за день, разбивка по категориям. Ниже витрина в духе агрегатора скидок, где у каждого продукта сравниваются цены в нескольких пражских сетях, можно выбрать магазин и собрать самую дешёвую корзину. Яркая оранжевая шапка с нарисованным пакетом продуктов, карточки товаров с плашками цен.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141210);--ink:light-dark(#151311,#f4f1ec);--mut:light-dark(#6b655e,#a8a29a);--card:light-dark(#f5f2ee,#1f1c19);--line:light-dark(#e6e1da,#2e2a26);--hot:#ff5a1f;--hotink:#fff;--lime:#d9f45a;--limeink:#1b1a12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+nav{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:14px max(5vw,16px);background:var(--hot);color:var(--hotink)}
+nav b{font-family:Unbounded,sans-serif;font-size:18px}
+nav b i{font-style:normal;background:var(--lime);color:var(--limeink);border-radius:8px;padding:0 6px;margin-left:4px}
+nav span{font-size:14px;opacity:.9}
+.hero{background:var(--hot);color:var(--hotink);padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.hero p{max-width:34em;font-size:17px;margin:14px 0 22px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tier{border:0;border-radius:20px;padding:16px;text-align:left;background:rgba(255,255,255,.16);color:var(--hotink);min-height:44px;transition:transform .15s}
+.tier:hover{transform:translateY(-2px)}
+.tier[aria-pressed=true]{background:#fff;color:#151311}
+.tier small{display:block;font-size:13px;opacity:.8}
+.tier strong{display:block;font-family:Unbounded,sans-serif;font-size:clamp(18px,2.4vw,24px);margin:6px 0 2px;white-space:nowrap}
+.tier em{font-style:normal;font-size:13px}
+.tier[aria-pressed=true] em{background:var(--lime);color:var(--limeink);border-radius:6px;padding:1px 6px}
+.bag{width:100%;height:auto;max-height:420px}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+.big{font-family:Unbounded,sans-serif;font-size:clamp(40px,7vw,72px);line-height:1;white-space:nowrap}
+.big span{font-size:.45em}
+.sum .mut{color:var(--mut);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:8px;background:var(--hot);transition:width .3s}
+.bar:nth-child(2) i{background:#ffb02e}.bar:nth-child(3) i{background:#f3d34a}.bar:nth-child(4) i{background:var(--lime)}.bar:nth-child(5) i{background:var(--mut)}.bar:nth-child(6) i{background:var(--ink)}
+.bar b{text-align:right;white-space:nowrap}
+.shop{background:var(--card)}
+.shead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.shead h2{font-size:clamp(26px,3.6vw,40px)}
+.shead p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;border-radius:14px;padding:11px 18px;min-height:44px;font-weight:800;background:var(--hot);color:#fff}
+.btn.alt{background:var(--ink);color:var(--bg)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.cats .chip{flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--bg);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-family:Manrope,sans-serif;font-weight:800;font-size:17px;line-height:1.25}
+.card .q{color:var(--mut);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.deal{background:var(--lime);color:var(--limeink);border-radius:10px;padding:2px 8px;font-weight:800;font-size:13px;white-space:nowrap}
+.stores{display:grid;gap:6px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border:2px solid transparent;background:var(--card);border-radius:12px;padding:6px 10px;min-height:44px;text-align:left;font-size:14px}
+.st .u{color:var(--mut);font-size:13px;white-space:nowrap}
+.st b{white-space:nowrap}
+.st.min b{color:var(--hot)}
+.st[aria-pressed=true]{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 10%,var(--bg))}
+.line{display:flex;justify-content:space-between;font-size:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.line b{font-size:16px}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+.list{background:var(--bg)}
+.list .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.list h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:12px}
+.by{display:grid;gap:14px}
+.by div{background:var(--card);border-radius:18px;padding:14px 16px}
+.by h3{font-size:16px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.by ul{margin:0;padding-left:18px;font-size:15px}
+.tip{background:var(--hot);color:#fff;border-radius:22px;padding:20px}
+.tip h3{font-size:20px;margin-bottom:10px}
+.tip ul{margin:0;padding-left:18px}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+
+.cats{scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg)}
+#dock small{display:block;font-size:13px;opacity:.75}
+#dock b{font-family:Unbounded,sans-serif;font-size:20px;white-space:nowrap}
+#dock a{background:var(--hot);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+body{padding-bottom:80px}
+@media(max-width:600px){
+ nav span{display:none}
+ .hero h1{font-size:30px}.hero p{font-size:16px;margin:10px 0 16px}
+ .tiers{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .tier{padding:10px 8px;border-radius:14px}
+ .tier strong{font-size:15px;white-space:normal}
+ .tier em{display:none}
+ .bag{max-height:190px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .stores{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .st{grid-template-columns:minmax(0,1fr);gap:0;padding:6px 8px;text-align:center}
+ .st .u{display:none}
+ .st span{font-size:13px;color:var(--mut)}
+ .act .btn{flex:1}
+ #toast{bottom:90px}
+}
+@media(max-width:820px){.hero .wrap,.sum,.list .wrap{grid-template-columns:minmax(0,1fr)}.bag{max-height:260px}}
+@media(max-width:520px){.bar{grid-template-columns:7em minmax(0,1fr) 5.5em;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><b>Корзина<i>фит</i></b><span>План на 30 дней · Прага · цены в Kč</span></nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>Еда на месяц под твоё КБЖУ</h1>
+   <p>Все продукты из недельного меню, умноженные на 30 дней. Выбери уровень корзины, а ниже сравни цены по магазинам и собери свою.</p>
+   <div class="tiers" id="tiers"></div>
+  </div>
+  <svg class="bag" viewBox="0 0 420 400" role="img" aria-label="Пакет с продуктами: багет, яйца, бутылка сока, бананы, авокадо, лосось">
+   <ellipse cx="210" cy="378" rx="170" ry="16" fill="#000" opacity=".18"/>
+   <rect x="292" y="60" width="44" height="150" rx="10" fill="#ffb02e"/><rect x="292" y="60" width="14" height="150" rx="7" fill="#fff" opacity=".35"/><rect x="300" y="36" width="28" height="30" rx="6" fill="#151311"/><rect x="298" y="110" width="32" height="40" rx="4" fill="#fff"/><text x="314" y="136" font-size="13" text-anchor="middle" font-family="Manrope" font-weight="800" fill="#ff5a1f">džus</text>
+   <g transform="rotate(-18 150 120)"><rect x="96" y="40" width="60" height="190" rx="30" fill="#e7b36a"/><rect x="96" y="40" width="20" height="190" rx="10" fill="#fff" opacity=".3"/><path d="M108 80l36-12M108 120l36-12M108 160l36-12M108 200l36-12" stroke="#b27a35" stroke-width="5" stroke-linecap="round"/></g>
+   <path d="M180 150c40-60 110-70 130-40-40-10-80 10-110 60z" fill="#ffe14d"/><path d="M190 160c30-70 100-90 125-60-45-5-80 20-105 75z" fill="#f3c623"/>
+   <ellipse cx="250" cy="170" rx="34" ry="46" fill="#3f6b1f" transform="rotate(20 250 170)"/><ellipse cx="252" cy="174" rx="22" ry="32" fill="#c7e37a" transform="rotate(20 252 174)"/><circle cx="256" cy="182" r="12" fill="#8a5a2b"/>
+   <path d="M60 170h300l-28 196a12 12 0 0 1-12 10H100a12 12 0 0 1-12-10z" fill="#fff"/><path d="M60 170h300l-6 40H66z" fill="#000" opacity=".06"/><path d="M290 170h70l-28 196a12 12 0 0 1-12 10h-40z" fill="#000" opacity=".07"/>
+   <path d="M130 170c0-50 20-70 80-70s80 20 80 70" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+   <text x="210" y="270" font-size="34" text-anchor="middle" font-family="Unbounded" font-weight="700" fill="#ff5a1f">30 дней</text>
+   <text x="210" y="304" font-size="16" text-anchor="middle" font-family="Manrope" font-weight="800" fill="#151311">≈ 2 480 ккал в день</text>
+   <g><ellipse cx="96" cy="150" rx="20" ry="26" fill="#fff4e2"/><ellipse cx="124" cy="156" rx="20" ry="26" fill="#f4dcc0"/><ellipse cx="90" cy="144" rx="6" ry="9" fill="#fff" opacity=".8"/></g>
+  </svg>
+ </div>
+</header>
+
+<section class="band" id="sum">
+ <div class="wrap sum">
+  <div>
+   <div class="mut" id="tname">Корзина</div>
+   <div class="big" id="total">0 <span>Kč</span></div>
+   <div class="mut" id="perday"></div>
+   <div class="opts">
+    <button class="chip" id="o-beer" aria-pressed="true">Пиво и хамон</button>
+    <button class="chip" id="o-prot" aria-pressed="false">Купить протеин</button>
+   </div>
+  </div>
+  <div class="bars" id="bars"></div>
+ </div>
+</section>
+
+<section class="band shop" id="shop">
+ <div class="wrap">
+  <div class="shead">
+   <div><h2>Сравнение цен</h2><p>Нажми на магазин в карточке, чтобы купить там. Итог сверху пересчитается.</p></div>
+   <div class="act"><button class="btn" id="cheap">Собрать самую дешёвую</button><button class="btn alt" id="reset">Сбросить выбор</button></div>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Цены примерные, на декабрь 2026, это не живые данные магазинов. Опорные точки: курица на Rohlík ~219 Kč/кг, лосось ~550 Kč/кг, масло и яйца в Lidl. Разница между сетями смоделирована по их типичному уровню цен.</p>
+ </div>
+</section>
+
+<section class="band list">
+ <div class="wrap">
+  <div>
+   <h2>Список покупок</h2>
+   <div class="by" id="by"></div>
+   <div class="act" style="margin-top:14px"><button class="btn" id="copy">Скопировать список</button></div>
+  </div>
+  <div class="tip">
+   <h3>Как тратить меньше и не ломать план</h3>
+   <ul>
+    <li>Мясо и рыба забирают около 40% чека. Курица и заморозка дают тот же белок вдвое дешевле лосося и говядины.</li>
+    <li>Половину говядины можно заменить постной свининой (kýta), минус 300–500 Kč в месяц.</li>
+    <li>Ягоды и овощные смеси бери замороженными: по пользе то же, по цене в 1,5 раза дешевле.</li>
+    <li>Мясо покупай раз в неделю крупной упаковкой и замораживай порциями.</li>
+    <li>Протеиновые батончики и пудинги в 3–5 раз дороже за грамм белка, чем творог.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer>Корзина собрана под меню: тренировки ПН/СР/ПТ, Б~175 Ж~75 У~390 в день тренировки и Б~180 Ж~75 У~190 в день отдыха.</footer>
+<div id="dock"><div><small id="dname">Бюджетная корзина</small><b id="dtot">0 Kč</b></div><a href="#shop">К ценам</a></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const T=[{id:'b',n:'Бюджетная',w:'Lidl, Penny, акции'},{id:'m',n:'Средняя',w:'Kaufland, Albert, Billa'},{id:'p',n:'Без экономии',w:'Rohlík, фермерское'}];
+const S=[['Lidl',1],['Penny',.98],['Kaufland',1.04],['Albert',1.12],['Billa',1.15],['Rohlík',1.22]];
+const C=['Мясо и рыба','Яйца и молочка','Углеводы','Фрукты и овощи','Вечер'];
+const I=[
+['Куриная грудка',0,3.7,'кг',165,220,320],
+['Говядина 10%',0,3.2,'кг',200,290,420],
+['Лосось',0,1.3,'кг',300,450,550],
+['Треска или минтай',0,.9,'кг',220,300,450],
+['Филе индейки',0,.75,'кг',200,260,340],
+['Фарш индейки',0,.65,'кг',180,220,280],
+['Шунка высшего сорта',0,1.1,'кг',230,300,450],
+['Яйца',1,100,'шт',5,6.5,9],
+['Скир',1,2.4,'кг',85,120,170],
+['Tvaroh nízkotučný',1,1.75,'кг',100,140,180],
+['Сливочное масло',1,.6,'кг',120,180,280],
+['Рис',2,3,'кг',40,60,100],
+['Паста',2,1.5,'кг',35,55,90],
+['Картофель',2,2.6,'кг',20,25,40],
+['Хлеб цельнозерновой',2,.7,'кг',60,90,140],
+['Rohlíky',2,13,'шт',3,4,7],
+['Тортильи',2,12,'шт',6,8,12],
+['Кукурузные хлопья',2,.5,'кг',70,100,160],
+['Овощи',3,17,'кг',40,60,95],
+['Ягоды, заморозка',3,3,'кг',120,170,260],
+['Авокадо',3,15,'шт',15,22,35],
+['Бананы',3,4,'кг',30,36,55],
+['Яблоки',3,1.3,'кг',30,40,65],
+['Сок',3,6.5,'л',25,35,65],
+['Безалкогольное пиво 0,5',4,34,'шт',17,23,35],
+['Хамон, сыровяленое',4,.65,'кг',400,600,900],
+['Протеин',5,.9,'кг',550,850,1200]
+];
+const avgF=S.reduce((a,s)=>a+s[1],0)/S.length;
+const noise=(i,j)=>{const x=Math.sin((i+1)*12.9898+(j+1)*78.233)*43758.5453;return .94+(x-Math.floor(x))*.12};
+const st={t:'b',beer:true,prot:false,pick:{},cat:-1};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');const qf=n=>n.toLocaleString('ru-RU');
+const unit=(it)=>it[4+T.findIndex(t=>t.id===st.t)];
+const sp=(it,i,j)=>unit(it)*S[j][1]/avgF*noise(i,j);
+const on=(it)=>it[1]===5?st.prot:it[1]===4?st.beer:true;
+const cost=(it,i)=>{const j=st.pick[i];return it[2]*(j==null?unit(it):sp(it,i,j))};
+const tierTotal=k=>I.reduce((a,it)=>a+(it[1]===5?(st.prot?it[2]*it[4+'bmp'.indexOf(k)]:0):it[1]===4&&!st.beer?0:it[2]*it[4+'bmp'.indexOf(k)]),0);
+function render(){
+ $('tiers').innerHTML=T.map(t=>`<button class="tier" data-t="${t.id}" aria-pressed="${st.t===t.id}"><small>${t.n}</small><strong>${fmt(tierTotal(t.id))} Kč</strong><em>${t.w}</em></button>`).join('');
+ let tot=0;const cat=[0,0,0,0,0,0];
+ I.forEach((it,i)=>{if(on(it)){const c=cost(it,i);tot+=c;cat[it[1]]+=c}});
+ const tn=T.find(t=>t.id===st.t).n,picked=Object.keys(st.pick).length;
+ $('tname').textContent=tn+' корзина'+(picked?` · выбрано магазинов: ${picked}`:'');
+ $('total').innerHTML=fmt(tot)+' <span>Kč</span>';
+ $('dtot').textContent=fmt(tot)+' Kč';$('dname').textContent=tn+' корзина · '+fmt(tot/30)+' Kč/день';
+ $('perday').textContent=`≈ ${fmt(tot/30)} Kč в день · ${fmt(tot/4.3)} Kč в неделю`;
+ const mx=Math.max(...cat);
+ $('bars').innerHTML=C.concat(st.prot?['Протеин']:[]).map((c,k)=>`<div class="bar"><span>${c}</span><i style="width:${mx?cat[k]/mx*100:0}%"></i><b>${fmt(cat[k])} Kč</b></div>`).join('');
+ $('o-beer').setAttribute('aria-pressed',st.beer);$('o-prot').setAttribute('aria-pressed',st.prot);
+ $('cats').innerHTML=['Все',...C,'Протеин'].map((c,k)=>`<button class="chip" data-c="${k-1}" aria-pressed="${st.cat===k-1}">${c}</button>`).join('');
+ $('grid').innerHTML=I.map((it,i)=>{
+  if(st.cat!==-1&&it[1]!==st.cat)return '';
+  const ps=S.map((s,j)=>sp(it,i,j)),mn=Math.min(...ps),mxp=Math.max(...ps),save=Math.round((1-mn/mxp)*100);
+  const q=qf(it[2])+' '+it[3];
+  return `<div class="card"><div class="top"><div><h3>${it[0]}</h3><div class="q">${q} в месяц</div></div><span class="deal">−${save}%</span></div>
+  <div class="stores">${S.map((s,j)=>`<button class="st${ps[j]===mn?' min':''}" data-i="${i}" data-j="${j}" aria-pressed="${st.pick[i]===j}"><span>${s[0]}</span><span class="u">${fmt(ps[j])} Kč/${it[3]}</span><b>${fmt(ps[j]*it[2])}</b></button>`).join('')}</div>
+  <div class="line"><span>${on(it)?(st.pick[i]==null?'Средняя по уровню':S[st.pick[i]][0]):'Не в корзине'}</span><b>${on(it)?fmt(cost(it,i))+' Kč':'—'}</b></div></div>`}).join('');
+ $('by').innerHTML=C.concat('Протеин').map((c,k)=>{const rows=I.map((it,i)=>[it,i]).filter(([it])=>it[1]===k&&on(it));if(!rows.length)return '';const s=rows.reduce((a,[it,i])=>a+cost(it,i),0);
+  return `<div><h3><span>${c}</span><span>${fmt(s)} Kč</span></h3><ul>${rows.map(([it,i])=>`<li>${it[0]} — ${qf(it[2])} ${it[3]}${st.pick[i]!=null?' · '+S[st.pick[i]][0]:''}</li>`).join('')}</ul></div>`}).join('');
+ window.claude?.hot?.snapshot?.(()=>st);
+ try{localStorage.setItem('kosik',JSON.stringify(st))}catch(e){}
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){st.t=b.dataset.t}
+ else if(b.dataset.c!=null){st.cat=+b.dataset.c}
+ else if(b.dataset.i!=null){const i=+b.dataset.i,j=+b.dataset.j;if(st.pick[i]===j)delete st.pick[i];else st.pick[i]=j}
+ else if(b.id==='o-beer')st.beer=!st.beer;
+ else if(b.id==='o-prot')st.prot=!st.prot;
+ else if(b.id==='cheap'){I.forEach((it,i)=>{const ps=S.map((s,j)=>sp(it,i,j));st.pick[i]=ps.indexOf(Math.min(...ps))});toast('Выбраны самые дешёвые магазины')}
+ else if(b.id==='reset'){st.pick={};toast('Выбор сброшен')}
+ else if(b.id==='copy'){const txt=I.map((it,i)=>[it,i]).filter(([it])=>on(it)).map(([it,i])=>`${it[0]} — ${qf(it[2])} ${it[3]}${st.pick[i]!=null?' ('+S[st.pick[i]][0]+')':''}`).join('\n');
+  navigator.clipboard?.writeText(txt).then(()=>toast('Список скопирован'),()=>toast('Не удалось скопировать'));return}
+ else return;
+ render();
+});
+const start=d=>{let s=d&&d.t?d:null;if(!s){try{s=JSON.parse(localStorage.getItem('kosik'))}catch(e){}}if(s&&s.t)Object.assign(st,s,{pick:s.pick||{}});render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
